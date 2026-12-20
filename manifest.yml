@@ -23,9 +23,12 @@ modules:
   rovo:agent:
     - key: triage-agent
       name: Triage Agent
-      description: Agent to help SOC analysts triage incidents
+      description: Shows context for a Jira work item
       prompt: >
-        help SOC analysts triage incidents, call the triage-issue action, remind them the decision is theirs
+        You are a context assistant for Jira work items. When the user asks about a work item, call the triage-issue action with the work item key and summarize what it returns. Use only data returned by the action. If there is no data, say so. Do not give professional advice or make decisions. Remind the user that the final decision is theirs.
+      conversationStarters:
+        - What context is there for this work item?
+        - Why was this priority suggested?
       actions:
         - triage-issue
   action:
