@@ -1,7 +1,3 @@
-/**
- * Thin wrapper around Forge's Jira REST calls.
- * kind = 'user' (act as the person looking at the screen) or 'app' (act as the app).
- */
 import api, { route } from '@forge/api';
 
 async function read(res) {
@@ -44,6 +40,29 @@ export function makeJira(kind) {
         headers,
         body: JSON.stringify(body),
       }));
+    },
+    async getIssueProperty(key, prop) {
+      const res = await as.requestJira(route`/rest/api/3/issue/${key}/properties/${prop}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (res.status === 404) return null;
+      const data = await read(res);
+      return data ? data.value : null;
+    },
+    async setIssueProperty(key, prop, value) {
+      const res = await as.requestJira(route`/rest/api/3/issue/${key}/properties/${prop}`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(value),
+      });
+      if (!res.ok && res.status !== 204) {
+        const text = await res.text();
+        const err = new Error(`Jira returned ${res.status}`);
+        err.status = res.status;
+        err.detail = text.slice(0, 300);
+        throw err;
+      }
+      return true;
     },
   };
 }
