@@ -1,0 +1,67 @@
+modules:
+  jira:globalPage:
+    - key: jira-global-page
+      resource: main-ui-kit/entry
+      resolver:
+        function: resolver
+      render: native
+      title: Global page
+  jira:issuePanel:
+    - key: jira-issue-panel
+      resource: main-ui-kit/entry-2
+      resolver:
+        function: resolver-2
+      render: native
+      title: Issue panel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  webtrigger:
+    - key: ingest-alert
+      function: ingestAlert
+      urlFormat: v2
+      response:
+        type: dynamic
+  rovo:agent:
+    - key: triage-agent
+      name: Triage Agent
+      description: Agent to help SOC analysts triage incidents
+      prompt: >
+        help SOC analysts triage incidents, call the triage-issue action, remind them the decision is theirs
+      actions:
+        - triage-issue
+  action:
+    - key: triage-issue
+      name: Triage Issue
+      actionVerb: GET
+      function: triageIssue
+      description: Triage an incident issue
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: The issue key to triage
+  function:
+    - key: resolver
+      handler: jira-global-page.handler
+    - key: resolver-2
+      handler: jira-issue-panel.handler
+    - key: ingestAlert
+      handler: ingest.handler
+    - key: triageIssue
+      handler: actions.handler
+resources:
+  - key: main-ui-kit
+    path: src/frontend/main-ui-kit
+    entry:
+      entry: jira-global-page.jsx
+      entry-2: jira-issue-panel.jsx
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/685cbc7b-45ad-49bd-8a8a-003459327228
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
