@@ -3,7 +3,7 @@
 TriageTrail is an Atlassian Forge app for Jira that helps SOC analysts triage security incidents with extracted indicators of compromise (IOCs), local workspace incident history, explainable `/8` threat scoring, Teamwork Graph / Jira REST related-work lookups, human-in-the-loop severity overrides, and a Rovo Triage Agent.
 
 ## Demo Video
-- **Codegeist 2026 Demo (YouTube):** `url`
+- **Codegeist 2026 Demo (YouTube):** `https://youtu.be/sA5U6NybZvI`
 
 ## Architecture & Key Features
 - **Jira Issue Panel (`jira:issuePanel` Custom UI):** Renders the **TriageTrail Brief** on incident work items (such as `SOC-37`), including XSS-safe escaping of raw alert markup (e.g., `<b>BOLD</b>`), extracted IOC badges, and a transparent `/8` threat-score rationale.
