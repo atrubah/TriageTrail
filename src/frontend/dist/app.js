@@ -6249,7 +6249,7 @@ Please see https://iframe-resizer.com/upgrade for more details.
       <div class="gov-card">
         <div class="gov-title">\u2696\uFE0F Analyst Governance \u2022 Human-in-the-Loop</div>
         <div style="color:#b8bed5; font-size:11px; margin-bottom:8px;">
-          AI suggests, analyst decides. All triage decisions are permanently audited.
+          AI suggests, analyst decides. The analyst's latest decision is saved on this work item.
         </div>
         ${res.savedDecision ? `
           <div class="saved-banner">
